@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر Linked List التفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eff3;--grid:#d3dee5;--card:#fff;--ink:#10243a;--mut:#5a6f82;--line:#c6d3dc;--node:#0f766e;--nodeb:#d5f0ec;--head:#c2410c;--tail:#6d28d9;--cur:#1d4ed8;--prv:#be185d;--nxt:#b45309;--new:#15803d;--tmp:#475569;--an:#0f766e;--ap:#be185d;--code:#0f1e2e;--codeink:#d8e6f2;--hl:#1d4ed855;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media not all{:root:not([data-theme="light"]){--bg:#0b1722;--grid:#14283a;--card:#112233;--ink:#e6f0f8;--mut:#93a9bb;--line:#24405a;--nodeb:#0f3a3a;--head:#fb923c;--tail:#a78bfa;--cur:#60a5fa;--prv:#f472b6;--nxt:#fbbf24;--new:#4ade80;--tmp:#94a3b8;--an:#2dd4bf;--ap:#f472b6;--code:#07111b;--hl:#60a5fa44}}
+:root[data-mode="dark"]{--bg:#0b1722;--grid:#14283a;--card:#112233;--ink:#e6f0f8;--mut:#93a9bb;--line:#24405a;--nodeb:#0f3a3a;--head:#fb923c;--tail:#a78bfa;--cur:#60a5fa;--prv:#f472b6;--nxt:#fbbf24;--new:#4ade80;--tmp:#94a3b8;--an:#2dd4bf;--ap:#f472b6;--code:#07111b;--hl:#60a5fa44}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:1060px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 0}
+h1{font-size:clamp(26px,5vw,42px);margin:0;font-weight:800;letter-spacing:0}
+h2{font-size:22px;margin:0 0 6px}
+.sub{color:var(--mut);margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+button,select,input{font:inherit;color:var(--ink)}
+button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--node)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cur);outline-offset:2px}
+button.p{background:var(--node);color:#fff;border-color:var(--node);font-weight:700}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+input{width:90px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:160px;flex:1}.bar i{display:block;height:100%;background:var(--node);width:0;transition:width .4s}
+.stage{overflow-x:auto;border:1px dashed var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 70%,transparent);margin:10px 0}
+svg{direction:ltr;display:block}
+.nd{transition:transform .45s ease,opacity .3s}.nd.off{opacity:.55}
+.nd .box{fill:var(--nodeb);stroke:var(--node);stroke-width:2}.nd.off .box{stroke-dasharray:6 4}
+.cell{fill:none;stroke:var(--node);stroke-width:1}.val{font-weight:800;font-size:20px;fill:var(--ink)}.nul{font-size:14px;fill:var(--mut)}
+.an{stroke:var(--an);fill:none;stroke-width:2.4}.ap{stroke:var(--ap);fill:none;stroke-width:2.4}.dn{fill:var(--an)}.dp{fill:var(--ap)}
+.pt{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle}
+.pl-head{fill:var(--head)}.pl-tail{fill:var(--tail)}.pl-cur{fill:var(--cur)}.pl-prev{fill:var(--prv)}.pl-next{fill:var(--nxt)}.pl-new,.pl-found{fill:var(--new)}.pl-temp{fill:var(--tmp)}
+.msg{background:var(--nodeb);border-radius:10px;padding:10px 14px;min-height:3.4em;font-weight:500}
+.grid2{display:grid;grid-template-columns:3fr 2fr;gap:14px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+pre{direction:ltr;text-align:left;margin:0;background:var(--code);color:var(--codeink);border-radius:12px;padding:10px 0;overflow-x:auto;font:14px/1.9 ui-monospace,Menlo,Consolas,monospace}
+pre div{padding:0 14px;white-space:pre;border-inline-start:4px solid transparent}pre div.a{background:var(--hl);border-inline-start-color:var(--cur)}
+.k{color:#7dd3fc}.cm{color:#7c93a8}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:4px 6px}td:last-child{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.q{margin:12px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}.q .o{display:block;width:100%;text-align:start;margin:6px 0}
+.q .o.ok{background:var(--new);color:#fff}.q .o.no{background:#b91c1c;color:#fff}.fb{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.nd{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>مختبر Linked List</h1><p class="sub">جرّب كل عملية بنفسك، وشاهد الكود يتحرك مع القائمة سطراً سطراً.</p></div>
+ <div class="row"><button id="mS" class="on">Singly Linked List</button><button id="mD">Doubly Linked List</button><button id="th" aria-label="تبديل الوضع الفاتح والداكن">الوضع الداكن</button></div>
+</header>
+
+<section class="card">
+ <h2>ما هي Node؟</h2>
+ <p>الـ <b>Node</b> صندوق واحد في السلسلة. يحمل <b>Data</b> (القيمة)، و<b>Next</b> وهو سهم يشير إلى الـ Node التالية. وفي Doubly يوجد أيضاً <b>Previous</b> يشير إلى الـ Node السابقة. مثل عربات القطار: كل عربة تعرف العربة التي بعدها فقط. أما <b>Head</b> فهو أول عربة، وهو المدخل الوحيد للقائمة، و<b>Tail</b> آخر عربة، و<b>null</b> علامة النهاية.</p>
+ <p>هكذا نكتب الـ Node في <bdi dir="ltr">C#</bdi> (كل أمثلة المختبر تستخدمها). في Doubly نضيف سطر <bdi dir="ltr"><code>public Node prev;</code></bdi>:</p><pre style="margin-bottom:12px"><div>class Node {</div><div>    public int data;</div><div>    public Node next;</div><div>    public Node(int v) { data = v; next = null; }</div><div>}</div></pre>
+</section>
+
+<section class="card">
+ <h2>المختبر</h2>
+ <div class="row">
+  <label>العملية <select id="op"></select></label>
+  <label id="lv">القيمة <input id="v" value="5" inputmode="numeric"></label>
+  <label id="lp">الموقع (يبدأ من 0) <input id="pos" value="1" inputmode="numeric"></label>
+  <button class="p" id="go">ابدأ العملية</button>
+  <button id="rs">قائمة جديدة 10 → 20 → 30</button>
+  <button id="em">قائمة فارغة</button>
+ </div>
+ <p class="sub" id="why"></p>
+ <div class="stage"><svg id="svg"></svg></div>
+ <div class="row"><button id="pv">◀ الخطوة السابقة</button><button class="p" id="nx">الخطوة التالية ▶</button><button id="pl">تشغيل تلقائي</button><button id="r0">إعادة من البداية</button><span id="cnt" class="sub"></span></div>
+ <div class="msg" id="msg" aria-live="polite"></div>
+ <div class="grid2" style="margin-top:12px">
+  <div><b>الكود (<bdi dir="ltr">C#</bdi>)</b><pre id="code"></pre></div>
+  <div><b>لوحة التنفيذ</b><table id="vars"></table></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>انتبه: المرور بالعكس ليس عكس القائمة</h2>
+ <div class="two">
+  <div><b>Backward Traversal</b><p>نبدأ من Tail ونتحرك بـ <code>prev</code> ونطبع القيم فقط. <b>لا يتغير أي رابط</b>، وتبقى القائمة 10 ⇄ 20 ⇄ 30 كما هي. جرّب «Backward Traversal» في وضع Doubly.</p></div>
+  <div><b>Reverse</b><p>نغيّر الروابط نفسها، فيصبح Head القديم هو Tail الجديد وتصير القائمة 30 → 20 → 10. جرّب «Reverse» وراقب اتجاه الأسهم يتبدل.</p></div>
+ </div>
+</section>
+
+
+</main>
+<script>
+const $=s=>document.getElementById(s);
+const clone=o=>JSON.parse(JSON.stringify(o));
+let D=false,base,nid=1,steps=[],si=0,timer=null,used=new Set();
+const val=(w,id)=>id==null?'null':w.n[id].v;
+const mk=(w,v)=>{const id=nid++;w.n[id]={v,nx:null,pv:null};return id};
+const order=w=>{const o=[];let c=w.head;while(c!=null&&o.length<40){o.push(c);c=w.n[c].nx}return o};
+const rm=(w,id)=>{w.order=w.order.filter(x=>x!=id);delete w.n[id]};
+function seed(vals){const w={n:{},head:null,order:[]};let p=null;vals.forEach(v=>{const id=mk(w,v);w.order.push(id);if(p==null)w.head=id;else{w.n[p].nx=id;if(D)w.n[id].pv=p}p=id});base=w;init()}
+const NAMES={cur:'cur',prev:'prev',next:'next',new:'new',temp:'temp',found:'found'};
+
+const TR={name:'Traversal (المرور على العناصر)',why:'نبدأ من Head ونتبع Next حتى نصل إلى null.',code:['Node cur = head;','while (cur != null) {','    Console.Write(cur.data + " ");','    cur = cur.next;','}'],
+run(w,P,v,pos,o){let c=w.head;P(0,'cur يبدأ من Head.',{cur:c});while(c!=null){P(1,'cur ≠ null، إذن توجد عقدة نعالجها.',{cur:c});o.s+=w.n[c].v+' ';P(2,`نطبع ${w.n[c].v}.`,{cur:c});c=w.n[c].nx;P(3,c==null?'next = null، ننتقل إلى null.':'ننتقل إلى العقدة التالية.',{cur:c})}P(1,'cur = null: انتهى المرور.',{cur:null})}};
+const SE={name:'Search (البحث)',v:1,why:'نتحرك بمؤشر cur ونقارن كل قيمة حتى نجد المطلوب أو نصل إلى null.',code:['Node cur = head;','while (cur != null) {','    if (cur.data == v) return cur;','    cur = cur.next;','}','return null; // Not Found'],
+run(w,P,v){let c=w.head,k=0;P(0,'cur يبدأ من Head.',{cur:c});while(c!=null){P(1,'cur ≠ null: نفحص هذه العقدة.',{cur:c});k++;if(String(w.n[c].v)==String(v)){P(2,`وجدنا ${v}! (Found) مررنا على ${k} عقدة.`,{cur:c,found:c});return}P(2,`${w.n[c].v} ≠ ${v}، نتابع.`,{cur:c});c=w.n[c].nx;P(3,'ننتقل إلى العقدة التالية.',{cur:c})}P(5,`وصلنا إلى null: القيمة ${v} غير موجودة (Not Found) بعد ${k} عقدة.`,{})}};
+const OPS={S:{ib:{name:'Insert at Beginning',v:1,why:'نربط الجديدة بالـ Head القديم أولاً كي لا نفقد القائمة، ثم ننقل Head. وإن كانت القائمة فارغة فـ head = null، فتأخذ الجديدة next = null وتصبح هي Head دون كود إضافي.',code:['Node n = new Node(v);','if (head == null) { head = n; return; }','n.next = head;','head = n;'],
+run(w,P,v){const id=mk(w,v);w.order.unshift(id);P(0,`ننشئ Node قيمتها ${v}. هي منفصلة الآن (next = null).`,{new:id});if(w.head==null){w.head=id;P(1,'القائمة فارغة: الجديدة تصبح Head مباشرة وتبقى next = null.',{new:id});return}w.n[id].nx=w.head;P(2,'نجعل next للجديدة تشير إلى Head القديم، فلا نفقد بقية القائمة.',{new:id});w.head=id;P(3,'نحدّث Head ليشير إلى العقدة الجديدة.',{new:id})}},
+ie:{name:'Insert at End',v:1,why:'نصل إلى آخر عقدة (التي next لها null) ثم نربطها بالجديدة.',code:['Node n = new Node(v);','if (head == null) { head = n; return; }','Node cur = head;','while (cur.next != null)','    cur = cur.next;','cur.next = n;'],
+run(w,P,v){const id=mk(w,v);w.order.push(id);P(0,`ننشئ Node قيمتها ${v}.`,{new:id});if(w.head==null){w.head=id;P(1,'القائمة فارغة: الجديدة تصبح Head.',{new:id});return}let c=w.head;P(2,'cur يبدأ من Head.',{cur:c,new:id});while(w.n[c].nx!=null){P(3,'next ≠ null: لم نصل للنهاية.',{cur:c,new:id});c=w.n[c].nx;P(4,'ننقل cur خطوة.',{cur:c,new:id})}P(3,'next = null: هذه آخر عقدة.',{cur:c,new:id});w.n[c].nx=id;P(5,'نربط آخر عقدة بالجديدة.',{cur:c,new:id})}},
+ia:{name:'Insert at Position',v:1,pos:1,why:'نقف قبل الموقع المطلوب (وإن كانت القائمة فارغة أو الموقع 0 فهي إضافة في البداية، وإن تجاوز الموقع الطول نضيف في النهاية). أولاً الجديدة تأخذ next القديم (نحفظ البقية)، ثم cur يشير إلى الجديدة. العكس يُضيّع القائمة!',code:['Node n = new Node(v);','if (pos == 0 || head == null) { n.next = head; head = n; return; }','Node cur = head;','for (int i = 0; i < pos - 1 && cur.next != null; i++)','    cur = cur.next;','n.next = cur.next;','cur.next = n;'],
+run(w,P,v,pos){pos=Math.max(0,Math.min(pos,w.order.length));const id=mk(w,v);w.order.splice(pos,0,id);P(0,`ننشئ Node قيمتها ${v} للموقع ${pos}.`,{new:id});if(pos==0){w.n[id].nx=w.head;w.head=id;P(1,'الموقع 0: next الجديدة = Head القديم ثم Head = الجديدة.',{new:id});return}let c=w.head;P(2,'cur يبدأ من Head.',{cur:c,new:id});for(let i=0;i<pos-1;i++){c=w.n[c].nx;P(3,'نتقدم نحو الموقع المطلوب.',{cur:c,new:id})}w.n[id].nx=w.n[c].nx;P(5,'الجديدة تأخذ next القديم لـ cur، فصارت تحفظ بقية القائمة.',{cur:c,new:id});w.n[c].nx=id;P(6,'الآن cur.next يشير إلى الجديدة: اكتمل الربط.',{cur:c,new:id})}},
+db:{name:'Delete at Beginning',why:'نحفظ Head القديم في temp، ننقل Head إلى التالية، ثم نحذف القديمة.',code:['if (head == null) return;','Node temp = head;','head = head.next;','// temp is dropped: C# frees it automatically'],
+run(w,P){if(w.head==null){P(0,'القائمة فارغة: لا شيء يُحذف.',{});return}const t=w.head;P(1,'temp يحفظ عنوان Head الحالي.',{temp:t});w.head=w.n[t].nx;P(2,'Head ينتقل إلى العقدة التالية، فصارت القديمة معزولة.',{temp:t});rm(w,t);P(3,'العقدة القديمة لم تعد مرتبطة بشيء، وC# ينظّفها تلقائياً (Garbage Collector).',{})}},
+de:{name:'Delete at End',why:'نحتاج العقدة التي قبل الأخيرة، لأن Next فيها هو الذي سيصبح null.',code:['if (head == null) return;','if (head.next == null) { head = null; return; }','Node cur = head;','while (cur.next.next != null)','    cur = cur.next;','Node temp = cur.next;','cur.next = null;','// temp is dropped: C# frees it automatically'],
+run(w,P){if(w.head==null){P(0,'القائمة فارغة.',{});return}if(w.n[w.head].nx==null){const t=w.head;w.head=null;rm(w,t);P(1,'عقدة واحدة: نحذفها ويصبح Head = null.',{});return}let c=w.head;P(2,'cur يبدأ من Head.',{cur:c});while(w.n[w.n[c].nx].nx!=null){P(3,'cur.next.next ≠ null: نتابع.',{cur:c});c=w.n[c].nx;P(4,'ننقل cur.',{cur:c})}P(3,'cur هي العقدة قبل الأخيرة.',{cur:c});const t=w.n[c].nx;P(5,'temp يشير إلى الأخيرة.',{cur:c,temp:t});w.n[c].nx=null;P(6,'cur.next = null: صارت cur هي الأخيرة.',{cur:c,temp:t});rm(w,t);P(7,'نحذف القديمة.',{cur:c})}},
+tr:TR,se:SE,
+rv:{name:'Reverse (عكس القائمة)',why:'ثلاثة مؤشرات: prev (السابقة)، cur (الحالية)، next (نحفظ بها التالية قبل أن نقطع الرابط).',code:['Node prev = null, cur = head, next = null;','while (cur != null) {','    next = cur.next;','    cur.next = prev;','    prev = cur;','    cur = next;','}','head = prev;'],
+run(w,P){let pv=null,c=w.head,nx=null;const q=()=>({prev:pv,cur:c,next:nx});P(0,'نبدأ: prev = null، cur = Head.',q());while(c!=null){P(1,'cur ≠ null.',q());nx=w.n[c].nx;P(2,'نحفظ التالية في next كي لا نفقدها.',q());w.n[c].nx=pv;P(3,'نعكس اتجاه السهم: cur يشير إلى prev.',q());pv=c;P(4,'prev تتقدم إلى cur.',q());c=nx;P(5,'cur تتقدم إلى next.',q())}w.head=pv;w.order=order(w);P(7,'Head = prev: الرأس الجديد هو آخر عقدة قديمة.',{prev:pv})}}},
+D:{ib:{name:'Insert at Beginning',v:1,why:'في Doubly نحدّث الروابط من الجهتين: next للجديدة، وprev للـ Head القديم.',code:['Node n = new Node(v);','if (head == null) { head = n; return; }','n.next = head;','head.prev = n;','head = n;'],
+run(w,P,v){const id=mk(w,v);w.order.unshift(id);P(0,`ننشئ Node قيمتها ${v}.`,{new:id});if(w.head==null){w.head=id;P(1,'قائمة فارغة: الجديدة هي Head.',{new:id});return}w.n[id].nx=w.head;P(2,'next الجديدة = Head القديم.',{new:id});w.n[w.head].pv=id;P(3,'prev للـ Head القديم تشير إلى الجديدة.',{new:id});w.head=id;P(4,'Head = الجديدة.',{new:id})}},
+ie:{name:'Insert at End',v:1,why:'نربط آخر عقدة بالجديدة بـ next، ونربط الجديدة بها بـ prev.',code:['Node n = new Node(v);','if (head == null) { head = n; return; }','Node cur = head;','while (cur.next != null) cur = cur.next;','cur.next = n;','n.prev = cur;'],
+run(w,P,v){const id=mk(w,v);w.order.push(id);P(0,`ننشئ Node قيمتها ${v}.`,{new:id});if(w.head==null){w.head=id;P(1,'قائمة فارغة: الجديدة هي Head.',{new:id});return}let c=w.head;P(2,'cur يبدأ من Head.',{cur:c,new:id});while(w.n[c].nx!=null){c=w.n[c].nx;P(3,'نتقدم بـ next.',{cur:c,new:id})}w.n[c].nx=id;P(4,'cur.next = الجديدة.',{cur:c,new:id});w.n[id].pv=c;P(5,'الجديدة.prev = cur: الرابط العكسي اكتمل.',{cur:c,new:id})}},
+de:{name:'Delete at End',why:'نصل إلى Tail، ثم نجعل next للعقدة التي قبله null (إن وُجدت).',code:['if (head == null) return;','Node cur = head;','while (cur.next != null) cur = cur.next;','if (cur.prev != null) cur.prev.next = null; else head = null;','// cur is dropped: C# frees it automatically'],
+run(w,P){if(w.head==null){P(0,'القائمة فارغة.',{});return}let c=w.head;P(1,'cur يبدأ من Head.',{cur:c});while(w.n[c].nx!=null){c=w.n[c].nx;P(2,'نتقدم نحو Tail.',{cur:c})}const p=w.n[c].pv;if(p!=null)w.n[p].nx=null;else w.head=null;P(3,'العقدة السابقة (إن وُجدت) يصبح next لها null.',{cur:c});rm(w,c);P(4,'نحذف Tail القديمة.',{})}},
+tr:TR,se:SE,
+bt:{name:'Backward Traversal (دون تغيير الروابط)',why:'نذهب إلى Tail ثم نرجع بـ prev. لاحظ أن الأسهم لا تتغير أبداً.',code:['Node cur = head;','while (cur != null && cur.next != null) cur = cur.next;','while (cur != null) {','    Console.Write(cur.data + " ");','    cur = cur.prev;','}'],
+run(w,P,v,pos,o){let c=w.head;P(0,'cur يبدأ من Head.',{cur:c});if(c==null)return;while(w.n[c].nx!=null){c=w.n[c].nx;P(1,'نذهب إلى Tail بـ next.',{cur:c})}while(c!=null){P(2,'cur ≠ null.',{cur:c});o.s+=w.n[c].v+' ';P(3,`نطبع ${w.n[c].v}.`,{cur:c});c=w.n[c].pv;P(4,'نرجع خطوة بـ prev.',{cur:c})}}},
+rv:{name:'Reverse (عكس القائمة)',why:'لكل عقدة نبدّل next مع prev. هذا يغيّر الروابط فعلاً، بعكس المرور بالعكس.',code:['Node cur = head, tmp = null;','while (cur != null) {','    tmp = cur.prev;','    cur.prev = cur.next;','    cur.next = tmp;','    cur = cur.prev;','}','if (tmp != null) head = tmp.prev;'],
+run(w,P){let c=w.head,t=null;const q=()=>({cur:c,temp:t});P(0,'cur = Head، tmp = null.',q());while(c!=null){P(1,'cur ≠ null.',q());t=w.n[c].pv;P(2,'tmp تحفظ prev.',q());w.n[c].pv=w.n[c].nx;P(3,'prev ← next.',q());w.n[c].nx=t;P(4,'next ← tmp: بُدّل الاتجاهان.',q());c=w.n[c].pv;P(5,'نتقدم (prev صار يحمل next القديم).',q())}if(t!=null)w.head=w.n[t].pv;w.order=order(w);P(7,'Head الجديد هو آخر عقدة تمت معالجتها.',{})}}}};
+
+function init(){stop();if(!base)return;steps=[snap(base,-1,'الحالة الحالية للقائمة. اختر عملية ثم اضغط «ابدأ العملية».',{},'')];si=0;render()}
+function snap(w,line,text,p,o){return{n:clone(w.n),head:w.head,order:[...w.order],line,text,p:{...p},o}}
+function buildOps(){const s=$('op');s.innerHTML='';for(const k in OPS[D?'D':'S']){const o=document.createElement('option');o.value=k;o.textContent=OPS[D?'D':'S'][k].name;s.appendChild(o)}sync()}
+const cur=()=>OPS[D?'D':'S'][$('op').value];
+function sync(){const o=cur();$('lv').style.display=o.v?'':'none';$('lp').style.display=o.pos?'':'none';$('why').textContent=o.why;$('code').innerHTML=o.code.map((l,i)=>`<div data-i="${i}">${hl(l)}</div>`).join('');init()}
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/(\/\/.*)$/,'<span class="cm">$1</span>').replace(/\b(Node|int|null|while|if|else|for|return|new|Console)\b/g,'<span class="k">$1</span>')}
+function go(){const o=cur(),vs=$('v').value.trim().replace(/[<>&]/g,'').slice(0,4);if(o.v&&!vs){$('msg').textContent='اكتب قيمة للعقدة أولاً.';return}stop();const w=clone(base),P0=[],ob={s:''};const P=(l,t,p)=>P0.push(snap(w,l,t,p||{},ob.s));
+const start=snap(w,-1,'نبدأ من الحالة الحالية. اضغط «الخطوة التالية».',{},'');o.run(w,P,vs,parseInt($('pos').value)||0,ob);
+if(!P0.length)P(-1,'لا تغيير.',{});P0[P0.length-1].end=true;steps=[start,...P0];base={n:w.n,head:w.head,order:w.order};used.add((D?'D':'S')+$('op').value);si=0;render()}
+function render(){const st=steps[si];draw(st);$('msg').textContent=st.text;$('cnt').textContent=`الخطوة ${si} من ${steps.length-1}`;document.querySelectorAll('#code div').forEach(d=>d.classList.toggle('a',+d.dataset.i===st.line));
+const rows=[['head',val(st,st.head)]];for(const k in st.p)rows.push([NAMES[k]||k,val(st,st.p[k])]);if(st.o)rows.push(['output',st.o]);$('vars').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+$('pv').disabled=si==0;$('nx').disabled=si==steps.length-1}
+const prevX={};
+function draw(st){const w=104,h=56,gx=128,x0=24,y0=100,ids=st.order,N=ids.length,slot={};ids.forEach((id,i)=>slot[id]=i);
+const reach=new Set();let c=st.head,tail=null;while(c!=null&&!reach.has(c)){reach.add(c);tail=c;c=st.n[c].nx}
+const cw=D?[28,48,28]:[68,36],mid=h/2,dy=D?7:0;let s=`<defs><marker id="mn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="dn"/></marker><marker id="mp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="dp"/></marker></defs>`;
+const pill=(x,y,k,t)=>`<g transform="translate(${x},${y})"><rect x="-27" y="-9" width="54" height="18" rx="9" class="pl-${k}"/><text class="pt" y="4">${t}</text></g>`;
+const info=[];
+ids.forEach(id=>{const n=st.n[id],i=slot[id],X=x0+i*gx,px=prevX[id]??X;prevX[id]=X;
+let g=`<g class="nd ${reach.has(id)?'':'off'}" data-x="${X}" style="transform:translate(${px}px,${y0}px)"><rect class="box" width="${w}" height="${h}" rx="10"/>`;
+let ox=0;if(D){g+=`<line class="cell" x1="${cw[0]}" x2="${cw[0]}" y1="0" y2="${h}"/><line class="cell" x1="${cw[0]+cw[1]}" x2="${cw[0]+cw[1]}" y1="0" y2="${h}"/><text class="${n.pv==null?'nul':'val'}" x="14" y="${mid+5}" text-anchor="middle">${n.pv==null?'∅':''}</text>`;ox=cw[0]}else g+=`<line class="cell" x1="${cw[0]}" x2="${cw[0]}" y1="0" y2="${h}"/>`;
+const vw=D?cw[1]:cw[0];g+=`<text class="val" x="${ox+vw/2}" y="${mid+7}" text-anchor="middle">${n.v}</text><text class="nul" x="${w-cw[cw.length-1]/2}" y="${mid+5}" text-anchor="middle">${n.nx==null?'∅':''}</text>`;
+if(n.nx!=null&&slot[n.nx]!=null){const t=slot[n.nx],dx=(t-i)*gx,sx=w-cw[cw.length-1]/2;g+=`<circle cx="${sx}" cy="${mid-dy}" r="3.5" class="dn"/>`;
+g+=t==i+1?`<path class="an" marker-end="url(#mn)" d="M${sx} ${mid-dy}L${dx-2} ${mid-dy}"/>`:`<path class="an" marker-end="url(#mn)" d="M${sx} ${h}Q${(sx+dx+w/2)/2} ${h+60+16*Math.abs(t-i)} ${dx+w/2+(t>i?-8:8)} ${h+3}"/>`}
+if(D&&n.pv!=null&&slot[n.pv]!=null){const t=slot[n.pv],dx=(t-i)*gx;g+=`<circle cx="14" cy="${mid+dy}" r="3.5" class="dp"/>`;
+g+=t==i-1?`<path class="ap" marker-end="url(#mp)" d="M14 ${mid+dy}L${dx+w+2} ${mid+dy}"/>`:`<path class="ap" marker-end="url(#mp)" d="M14 0Q${(14+dx+w/2)/2} ${-60-16*Math.abs(t-i)} ${dx+w/2+(t>i?-8:8)} -3"/>`}
+let top=0;if(id==st.head)g+=pill(w/2,-14-20*top++,'head','head');if(id==tail)g+=pill(w/2,-14-20*top++,'tail','tail');
+let b=0;for(const k in st.p)if(st.p[k]===+id||String(st.p[k])===String(id))g+=pill(w/2,h+18+20*b++,k,NAMES[k]);
+g+='</g>';s+=g});
+if(st.head==null)s+=`<text x="24" y="${y0+34}" fill="var(--mut)" font-size="16">head = null (قائمة فارغة)</text>`;
+const W=Math.max(640,x0*2+N*gx),H=D?330:300;const sv=$('svg');sv.setAttribute('width',W);sv.setAttribute('height',H);sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=s;
+requestAnimationFrame(()=>sv.querySelectorAll('.nd').forEach(g=>g.style.transform=`translate(${g.dataset.x}px,${y0}px)`))}
+function stop(){clearInterval(timer);timer=null;$('pl').textContent='تشغيل تلقائي'}
+$('nx').onclick=()=>{if(si<steps.length-1){si++;render()}};$('pv').onclick=()=>{if(si>0){si--;render()}};$('r0').onclick=()=>{stop();si=0;render()};
+$('pl').onclick=()=>{if(timer){stop();return}if(si>=steps.length-1)si=0;$('pl').textContent='إيقاف مؤقت';timer=setInterval(()=>{if(si<steps.length-1){si++;render()}else stop()},1300)};
+$('go').onclick=go;$('op').onchange=sync;$('rs').onclick=()=>seed([10,20,30]);$('em').onclick=()=>seed([]);
+function mode(d){D=d;$('mS').classList.toggle('on',!d);$('mD').classList.toggle('on',d);buildOps();seed([10,20,30])}
+$('mS').onclick=()=>mode(false);$('mD').onclick=()=>mode(true);
+$('th').onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).getPropertyValue('--bg').trim()=='#0b1722';r.dataset.mode=dark?'light':'dark';$('th').textContent=dark?'الوضع الداكن':'الوضع الفاتح'};
+window.onerror=(m)=>{$('msg').textContent='حدث خطأ في الصفحة: '+m};buildOps();seed([10,20,30]);
+</script>
+</body>
+</html>
