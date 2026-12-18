@@ -1,0 +1,265 @@
+
+using System;
+
+class Node
+{
+    // Question 1:
+    // Define the necessary fields here
+
+    public Node(int num)
+    {
+        // TODO
+    }
+
+    public int GetNumber()
+    {
+        // TODO
+        return 0;
+    }
+
+    public Node GetNext()
+    {
+        // TODO
+        return null;
+    }
+
+    public void SetNext(Node pos)
+    {
+        // TODO
+    }
+}
+
+class Program
+{
+    static int[] students = { 12, 44, 23, 16, 31, 22, 18, 35, 27, 40 };
+
+    static Node linkedList1 = null;
+    static Node linkedList2 = null;
+    static Node linkedList3 = null;
+
+    static bool allCorrect = true;
+	
+	
+	// Question 2
+    static Node BuildList(int[] arr)
+    {
+        // TODO
+        return null;
+    }
+
+    static void PrintList(Node head)
+    {
+        // TODO
+    }
+
+    // Question 3
+    static void SplitList(Node head)
+    {
+        // TODO
+    }
+
+    // Question 4
+    static Node RemoveNode(Node head, int value)
+    {
+        // TODO
+        return head;
+    }
+
+    // Question 5
+    static Node AddLast(Node head, int value)
+    {
+        // TODO
+        return head;
+    }
+
+    // Question 6
+    static Node MoveAfter(Node head, int value, int afterValue)
+    {
+        // TODO
+        return head;
+    }
+
+    // Question 7
+    static Node Reverse(Node head)
+    {
+        // TODO
+        return head;
+    }
+	
+	
+
+    static void Main(string[] args)
+    {
+        // Write your name here:
+        string studentName = "";
+
+        // Question 1 - Test Node
+        Node testNode = new Node(44);
+
+        bool q1 = testNode.GetNumber() == 44 &&
+                  testNode.GetNext() == null;
+
+        Node nextNode = new Node(22);
+        testNode.SetNext(nextNode);
+
+        q1 = q1 && testNode.GetNext() != null &&
+             testNode.GetNext().GetNumber() == 22;
+
+        Check(q1, "Question 1",
+            "Node must store the number and manage the next node correctly.");
+
+        // Question 2
+        linkedList1 = BuildList(students);
+
+        CheckList("Question 2", linkedList1,
+            new int[] { 12, 44, 23, 16, 31, 22, 18, 35, 27, 40 });
+
+        // Question 3
+        SplitList(linkedList1);
+
+        CheckList("Question 3 - Even", linkedList2,
+            new int[] { 12, 44, 16, 22, 18, 40 });
+
+        CheckList("Question 3 - Odd", linkedList3,
+            new int[] { 23, 31, 35, 27 });
+
+        // Question 4
+        linkedList2 = RemoveNode(linkedList2, 44);
+
+        CheckList("Question 4", linkedList2,
+            new int[] { 12, 16, 22, 18, 40 });
+
+        // Question 5
+        linkedList2 = AddLast(linkedList2, 44);
+
+        CheckList("Question 5", linkedList2,
+            new int[] { 12, 16, 22, 18, 40, 44 });
+
+        // Question 6
+        linkedList2 = MoveAfter(linkedList2, 44, 22);
+
+        CheckList("Question 6", linkedList2,
+            new int[] { 12, 16, 22, 44, 18, 40 });
+
+        // Question 7
+        linkedList2 = Reverse(linkedList2);
+        linkedList3 = Reverse(linkedList3);
+
+        CheckList("Question 7 - Even", linkedList2,
+            new int[] { 40, 18, 44, 22, 16, 12 });
+
+        CheckList("Question 7 - Odd", linkedList3,
+            new int[] { 27, 35, 31, 23 });
+
+        // Final message
+        if (allCorrect)
+        {
+            Console.WriteLine(@"
+
+                    ____
+                 []|    (__________________
+                 []|__ /  well done        \");
+            Console.WriteLine("                 []|__   you did it, " + studentName + "!");
+
+            Console.WriteLine(@"
+                 ||   \____________________/
+                 ||      ___
+                 ||     /_  )__
+      __|\/)     ||   _/_ \____)
+,----`     \     ||  />=o)
+\_____      \    ||  \]__\
+      `--,_/U\  B|\__/===\
+         |UUUU\  ||_ _|_\_ \
+         |UUUUU\_|[,`_|__|_)
+         |UUUUUU\||__/_ __|
+         |UUUUUU/-(_\_____/-------,
+         /UU/    |H\__\    HHHH|   \\
+         |UU/    |H\  |HHHHHHH|    |\\\
+         UU      |HH\ \HHHHHHH|    | \\\
+         U       |<_\,_\HHHHHH|   /  \\\
+          \ (    |HHHHHHHHHHHHH   /  \\\\
+           \ \   |=============  /    \\\\\
+              \ |             | |");
+        }
+        else
+        {
+            Console.WriteLine("\nSome questions are incorrect. Keep trying!");
+        }
+    }
+
+
+    // Testing methods - Do not change
+
+    static void Check(bool correct, string question, string expected)
+    {
+        Console.Write(question + ": ");
+
+        if (correct)
+        {
+            Console.WriteLine("Correct!");
+        }
+        else
+        {
+            allCorrect = false;
+            Console.WriteLine("Incorrect!");
+            Console.WriteLine("Expected: " + expected);
+        }
+
+        Console.WriteLine("--------------------------");
+    }
+
+    static void CheckList(string question, Node head, int[] expected)
+    {
+        string actualResult = GetListString(head);
+        string expectedResult = GetExpected(expected);
+
+        bool correct = actualResult == expectedResult;
+
+        Console.WriteLine("\n" + question + ":");
+        Console.WriteLine("Your result: " + actualResult);
+
+        if (correct)
+        {
+            Console.WriteLine("Correct!");
+        }
+        else
+        {
+            allCorrect = false;
+            Console.WriteLine("Incorrect!");
+            Console.WriteLine("Expected:    " + expectedResult);
+        }
+
+        Console.WriteLine("--------------------------");
+    }
+
+    static string GetListString(Node head)
+    {
+        string result = "";
+        Node current = head;
+        int count = 0;
+
+        while (current != null && count < 100)
+        {
+            result += current.GetNumber() + " -> ";
+            current = current.GetNext();
+            count++;
+        }
+
+        if (current != null)
+            return result + "... (possible cycle)";
+
+        return result + "null";
+    }
+
+    static string GetExpected(int[] arr)
+    {
+        string result = "";
+
+        for (int i = 0; i < arr.Length; i++)
+        {
+            result += arr[i] + " -> ";
+        }
+
+        return result + "null";
+    }
+}
